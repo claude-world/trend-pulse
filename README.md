@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/trend-pulse)](https://pypi.org/project/trend-pulse/)
 [![License: MIT](https://img.shields.io/github/license/claude-world/trend-pulse)](LICENSE)
 
-Agentic Trend Intelligence Platform — 37 sources, plugin system, vector search, lifecycle prediction, 6-agent content factory, web dashboard, and 29-tool MCP server.
+Agentic Trend Intelligence Platform — 38 sources, plugin system, vector search, lifecycle prediction, 6-agent content factory, web dashboard, and 29-tool MCP server.
 
 Use as a **Python library**, **CLI tool**, **MCP server** for Claude Code / AI agents, or a standalone **web dashboard**.
 
@@ -48,13 +48,14 @@ All built-in sources are free and require **zero authentication**. Run `trend-pu
 | **Dcard** | Public API | Real-time | Taiwan social platform trending posts (currently blocked: Cloudflare answers 403) |
 | **PTT** | Web scrape | Real-time | Taiwan BBS hot articles (Gossiping, Tech_Job, etc.) |
 
-### Plugin Sources (17)
+### Plugin Sources (18)
 
 Plugin sources live in `src/trend_pulse/plugins/sources/` and are auto-discovered at startup:
 
 | Source | ID | Category | What you get |
 |--------|----|----------|-------------|
 | **Weibo** | `weibo` | tw | China hot search list (currently behind Weibo's visitor check: returns nothing) |
+| **AssetFeed mentions** | `assetfeed_mentions` | global | A list of stocks and coins ranked by daily mentions via the [AssetFeed API](https://assetfeed.com/market-data/api?utm_source=github&utm_medium=pr&utm_campaign=integrations&utm_content=trend-pulse) (needs `ASSETFEED_API_KEY`; change the list with `ASSETFEED_ASSETS`) |
 | **YouTube Trending** | `youtube_trending` | global | Most popular videos via the YouTube Data API (needs a free `YOUTUBE_API_KEY`) |
 | **Threads** | `threads` | social | Trending Threads posts (login-walled for anonymous visitors: returns nothing) |
 | **X/Twitter** | `x_trending` | social | Trending topics via twikit (`[social]` extra); guest-API fallback needs `X_BEARER_TOKEN` |
@@ -106,7 +107,7 @@ pip install "trend-pulse[all]"           # everything
 ### CLI
 
 ```bash
-# What's trending right now? (all 37 sources, merged ranking)
+# What's trending right now? (all 38 sources, merged ranking)
 trend-pulse trending
 
 # Taiwan trends from Google + Hacker News
@@ -426,7 +427,7 @@ Built-in:
 Plugins:
 `weibo`, `youtube_trending`, `threads`, `x_trending`, `tiktok_trending`, `line_today`,
 `mobile01`, `bahamut`, `ettoday`, `yahoo_tw`, `udn`, `coinmarketcap`, `dexscreener`,
-`pinterest`, `linkedin_trending`, `indie_hackers`, `xiaohongshu`
+`pinterest`, `linkedin_trending`, `indie_hackers`, `xiaohongshu`, `assetfeed_mentions`
 
 **`--geo`**: ISO country code (e.g., `TW`, `US`, `JP`, `DE`).
 - Google Trends / Google News: filters by country
